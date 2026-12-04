@@ -24,7 +24,7 @@ This file is the working contract for humans and coding agents in `rare-earth-cf
 
 ## Layout
 
-`src/cfbench/` is the importable library: `reference/` (solvers, not yet selected), `verify/` (helpers, waiting on tolerances), and `taskfmt/` (the task-format validator). Tasks live in `tasks/<task_id>/`. See `docs/adr/0002-task-format.md`.
+`src/cfbench/` is the importable library: `reference/` (solvers, not yet selected), `verify/` (helpers, waiting on tolerances), and `taskfmt/` (the task-format validator). Tasks live in `tasks/<task_id>/`. See `docs/adr/0002-task-format.md` and `docs/adr/0004-harbor-task-package.md`.
 
 Task ids are `<family>_<nnn>_<slug>` in snake_case, for example `cf_t2_001_laf3_er_levels`. Scaffold one with `uv run python tools/new_task.py <task_id>`.
 

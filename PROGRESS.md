@@ -9,6 +9,8 @@
 
 `tasks/example_000_smoke` is a format demo. Status in `task.toml`: `draft`. It does not grade crystal-field physics.
 
+The Harbor task package foundation is in the task format. Science tasks are still blocked on `spec/`.
+
 ## Open science decisions
 
 No reference solver is selected. The M0 brief names PyCrystalField only as a candidate for the owner to accept or reject. No module imports it.

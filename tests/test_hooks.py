@@ -186,14 +186,36 @@ def test_name_status_includes_delete_and_both_rename_sides() -> None:
     ]
 
 
+def _git_env() -> dict[str, str]:
+    """Return an environment whose temp repo is not the hook's repository.
+
+    ``git push`` exports ``GIT_CONFIG_PARAMETERS`` (including ``core.hooksPath``)
+    and may export ``GIT_DIR``. ``make check`` runs inside that hook, so a nested
+    ``git commit`` must not see those variables.
+    """
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
 def _git(repo: Path, *args: str) -> None:
-    subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True)
+    subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=_git_env(),
+    )
 
 
 def _repo_with_spec(tmp_path: Path) -> Path:
     repo = tmp_path / "repo"
     repo.mkdir()
-    subprocess.run(["git", "init"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(
+        ["git", "init"],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        env=_git_env(),
+    )
     _git(repo, "config", "user.email", "test@example.com")
     _git(repo, "config", "user.name", "Test")
     _git(repo, "config", "commit.gpgsign", "false")
